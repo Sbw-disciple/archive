@@ -37,3 +37,12 @@ desktop.ini
 
 # 测试
 coverage/
+
+# Python
+__pycache__/
+*.pyc
+
+# 课程实验本地样本（二进制、截图、日志不入库）
+lab*/samples/binary/
+lab*/samples/screenshots/
+lab*/samples/logs/

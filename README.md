@@ -1,6 +1,15 @@
 # hello-git
 
-Git 环境验证仓库。
+Git 环境验证仓库，同时存放《软件逆向工程》课程设计一 / 二的两个小项目。
+
+## 项目
+
+| 目录 | 内容 | 关键产出 |
+|---|---|---|
+| [`lab1-orbit-lock/`](lab1-orbit-lock/) | 实验一：ORBIT-LOCK 逆向分析工具集 | PE/RVA 换算、XOR 还原、FNV-1a 注册机、反调试矩阵 |
+| [`lab2-tide-lock/`](lab2-tide-lock/) | 实验二：TIDE-LOCK 六步法分析 | Base64+XOR 还原脚本、哈希计算、六步法 / AI 使用 / Patch 记录表 |
+
+两个项目只用 Python 标准库，`python src/xxx.py` 直接跑；靶场二进制与截图不入库，只留脚本和文档。
 
 ## 用途
 

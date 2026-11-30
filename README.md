@@ -1,15 +1,31 @@
 # hello-git
 
-Git 环境验证仓库，同时存放《软件逆向工程》课程设计一 / 二的两个小项目。
+个人项目归档仓库，按类别分目录存放；同时用于验证 Git / GitHub SSH 通道。
 
-## 项目
+## 分类索引
 
-| 目录 | 内容 | 关键产出 |
-|---|---|---|
-| [`lab1-orbit-lock/`](lab1-orbit-lock/) | 实验一：ORBIT-LOCK 逆向分析工具集 | PE/RVA 换算、XOR 还原、FNV-1a 注册机、反调试矩阵 |
-| [`lab2-tide-lock/`](lab2-tide-lock/) | 实验二：TIDE-LOCK 六步法分析 | Base64+XOR 还原脚本、哈希计算、六步法 / AI 使用 / Patch 记录表 |
+| 目录 | 分类 | 项目 | 说明 |
+|---|---|---|---|
+| [`course/`](course/) | 课程作业 | `lab1-orbit-lock`、`lab2-tide-lock` | 《软件逆向工程》课程设计一 / 二，脚本 + 分析文档 |
+| [`game/`](game/) | 游戏工具 | `ggbh` | 鬼谷八荒内置修改器（MelonLoader 插件，C#） |
+| [`libs/`](libs/) | 第三方库 | `bitcoinjs-lib` | Bitcoin JavaScript 库镜像（TypeScript + JS） |
 
-两个项目只用 Python 标准库，`python src/xxx.py` 直接跑；靶场二进制与截图不入库，只留脚本和文档。
+```
+hello-git/
+├─ course/                 课程作业
+│  ├─ lab1-orbit-lock/     ORBIT-LOCK 逆向分析：PE/RVA 换算、XOR 还原、FNV-1a 注册机
+│  └─ lab2-tide-lock/      TIDE-LOCK 六步法：Base64+XOR 还原、哈希、记录表
+├─ game/
+│  └─ ggbh/                鬼谷八荒内置修改器：F4 悬浮窗，属性/道具/任务实时修改
+└─ libs/
+   └─ bitcoinjs-lib/       比特币 JS 库（含 src/ 编译产物与 ts_src/ 源码）
+```
+
+## 各类别说明
+
+- **course/**：只用 Python 标准库，`python src/xxx.py` 直接跑。靶场二进制、截图、运行记录不入库（见 `.gitignore`）。
+- **game/**：C# 项目，需 .NET 8 SDK 构建，产物 `GhbgMod.dll` 放游戏 `Mods/` 目录；只支持单机模式。
+- **libs/**：第三方库整包镜像，保留上游 LICENSE 与 CHANGELOG，不改造源码；改动请回到上游仓库进行。
 
 ## 用途
 

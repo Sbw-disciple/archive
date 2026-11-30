@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+*.cache.json
+work/
+.vs/
+*.exe
+plugin/bin/
+plugin/obj/
+tools/bin/
+tools/obj/

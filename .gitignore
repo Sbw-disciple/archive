@@ -46,3 +46,8 @@ __pycache__/
 **/samples/binary/
 **/samples/screenshots/
 **/samples/logs/
+
+# Go
+*.exe
+*.exe~
+bin/

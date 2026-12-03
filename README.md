@@ -9,6 +9,7 @@
 | [`course/`](course/) | 课程作业 | `lab1-orbit-lock`、`lab2-tide-lock` | 《软件逆向工程》课程设计一 / 二，脚本 + 分析文档 |
 | [`game/`](game/) | 游戏工具 | `ggbh` | 鬼谷八荒内置修改器（MelonLoader 插件，C#） |
 | [`libs/`](libs/) | 第三方库 | `bitcoinjs-lib` | Bitcoin JavaScript 库镜像（TypeScript + JS） |
+| [`blockchain/`](blockchain/) | 区块链 | `chain-indexer` | 以太坊 ERC20 转账索引：Go 后台抓取入库 + HTTP 按地址查流水（Go + PostgreSQL） |
 
 ```
 hello-git/
@@ -17,8 +18,10 @@ hello-git/
 │  └─ lab2-tide-lock/      TIDE-LOCK 六步法：Base64+XOR 还原、哈希、记录表
 ├─ game/
 │  └─ ggbh/                鬼谷八荒内置修改器：F4 悬浮窗，属性/道具/任务实时修改
-└─ libs/
-   └─ bitcoinjs-lib/       比特币 JS 库（含 src/ 编译产物与 ts_src/ 源码）
+├─ libs/
+│  └─ bitcoinjs-lib/       比特币 JS 库（含 src/ 编译产物与 ts_src/ 源码）
+└─ blockchain/
+   └─ chain-indexer/       以太坊 ERC20 转账索引：ingester 抓 eth_getLogs 入 PG，HTTP :8080 查流水
 ```
 
 ## 各类别说明
@@ -26,6 +29,7 @@ hello-git/
 - **course/**：只用 Python 标准库，`python src/xxx.py` 直接跑。靶场二进制、截图、运行记录不入库（见 `.gitignore`）。
 - **game/**：C# 项目，需 .NET 8 SDK 构建，产物 `GhbgMod.dll` 放游戏 `Mods/` 目录；只支持单机模式。
 - **libs/**：第三方库整包镜像，保留上游 LICENSE 与 CHANGELOG，不改造源码；改动请回到上游仓库进行。
+- **blockchain/**：Go + PostgreSQL 链上索引。`chain-indexer` 后台 goroutine 用 eth_getLogs 抓 ERC20 Transfer 入库，HTTP 接口按地址查流水；跑前设 `DB_PASSWORD` 环境变量，`go run .` 启动。
 
 ## 用途
 

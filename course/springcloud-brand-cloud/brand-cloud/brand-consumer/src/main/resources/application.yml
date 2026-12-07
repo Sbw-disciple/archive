@@ -1,0 +1,43 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: brand-consumer
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://127.0.0.1:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+feign:
+  # 开启 Feign 对 Hystrix 的支持，fallback 才会生效
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 2000
+        readTimeout: 5000
+
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            # 超过 2 秒即判定超时，转入降级逻辑
+            timeoutInMilliseconds: 2000
+
+ribbon:
+  ConnectTimeout: 2000
+  ReadTimeout: 5000
+
+logging:
+  level:
+    com.sias.brand: info

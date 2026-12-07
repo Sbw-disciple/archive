@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "8f7c1d2e-4a6b-4c1d-9f3a-2b5e7c9d1a01",
+    "name": "brand-cloud 品牌管理系统",
+    "description": "SpringCloud 品牌管理系统接口测试集合，全部请求打到消费者 8082",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 查询全部品牌",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand/list",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand", "list"]
+        }
+      }
+    },
+    {
+      "name": "02 按名称模糊查询",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand/list?brandname=华",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand", "list"],
+          "query": [
+            {
+              "key": "brandname",
+              "value": "华"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 按主键查询详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand/b1001",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand", "b1001"]
+        }
+      }
+    },
+    {
+      "name": "04 新增品牌",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brandname\": \"安踏\",\n  \"companyname\": \"安踏体育用品有限公司\",\n  \"ordered\": 7,\n  \"description\": \"专业运动品牌\",\n  \"status\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand"]
+        }
+      }
+    },
+    {
+      "name": "05 修改品牌",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"b2001\",\n  \"brandname\": \"安踏\",\n  \"companyname\": \"安踏体育用品有限公司\",\n  \"ordered\": 7,\n  \"description\": \"专业运动品牌，中国奥委会合作伙伴\",\n  \"status\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand"]
+        }
+      }
+    },
+    {
+      "name": "06 删除品牌",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand/b2001",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand", "b2001"]
+        }
+      }
+    },
+    {
+      "name": "07 慢接口（验证 Hystrix 熔断）",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8082/api/brand/slow/b1001",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8082",
+          "path": ["api", "brand", "slow", "b1001"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+SpringCloud 开发品牌管理系统 —— 提交说明
+==================================================
+
+一、文件清单
+--------------------------------------------------
+1. SpringCloud开发品牌管理系统-课程设计报告.docx
+   课程设计报告，正文含完整代码与运行结果截图（图片 8 张，图 6-1 ~ 图 6-8）。
+
+2. SpringCloud品牌管理系统-演示录屏.mp4
+   项目效果演示，1920×1080，时长约 3 分 20 秒，画面底部有步骤字幕。
+
+3. 源代码\brand-cloud\
+   完整工程，IDEA 直接 Open 这个目录即可（Maven 多模块，4 个模块）。
+   源代码\Postman接口测试集合.json   导入 Postman 后可逐条复现报告中的接口测试。
+
+4. 数据库\brand.sql
+   建库建表脚本，含 brand 表结构与 6 条测试数据。
+
+5. 运行截图\
+   报告中所用 8 张运行截图的原图，便于查看。
+
+二、运行环境
+--------------------------------------------------
+JDK 1.8、MySQL 8.0、Redis 5.0 及以上、Maven 3.6 及以上。
+
+三、启动步骤
+--------------------------------------------------
+1. 建库：mysql -uroot -p < 数据库\brand.sql
+2. 改数据库密码：brand-service\src\main\resources\application.yml 中
+   spring.datasource.password（工程内默认 123456）。
+3. 启动 Redis：解压 Redis 后双击 redis-server.exe（默认 6379）。
+4. IDEA 打开 源代码\brand-cloud，等待 Maven 依赖下载完成，
+   依次启动三个启动类（顺序不可颠倒）：
+       EurekaServerApplication      端口 8761
+       BrandServiceApplication      端口 8081
+       BrandConsumerApplication     端口 8082
+5. 浏览器访问 http://127.0.0.1:8761，
+   Instances currently registered with Eureka 中出现 BRAND-SERVICE 与
+   BRAND-CONSUMER 两个 UP 实例即为启动成功。
+
+四、功能与演示对应关系
+--------------------------------------------------
+所有请求统一走消费者 8082 端口，由 Feign 远程调用提供者 8081：
+
+  查询列表      GET    /api/brand/list
+  按名称查询    GET    /api/brand/list?brandname=华
+  查询详情      GET    /api/brand/{id}
+  新增          POST   /api/brand
+  修改          PUT    /api/brand
+  删除          DELETE /api/brand/{id}
+  慢接口        GET    /api/brand/slow/{id}   （用于验证 Hystrix 熔断）
+
+报告「六、课程设计结果及分析」中的 8 张截图，与演示录屏的画面一一对应：
+  图 6-1  Eureka 注册中心实例列表          → 录屏 0:00-0:40
+  图 6-2  Feign 远程调用查询列表           → 录屏 1:10-1:40
+  图 6-3  控制台输出 [缓存命中]            → 录屏 1:40-2:05
+  图 6-4  redis-cli 查看缓存键             → 录屏 2:05-2:20
+  图 6-5  新增品牌「安踏」                 → 录屏 2:20-2:40
+  图 6-6  新增后列表变为 7 条              → 录屏 2:20-2:40
+  图 6-7  MySQL 中 brand 表 7 条记录       → 录屏 2:40-2:55
+  图 6-8  慢接口触发熔断返回 503           → 录屏 2:55-3:20

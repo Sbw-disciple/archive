@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "员工管理系统-期末测试",
-    "description": "学号 2024140040142 苏博文。A 组测提供者直连，B 组测 Feign，C 组测 Zuul，D 组测熔断。",
+    "description": "A 组测提供者直连，B 组测 Feign，C 组测 Zuul，D 组测熔断。",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

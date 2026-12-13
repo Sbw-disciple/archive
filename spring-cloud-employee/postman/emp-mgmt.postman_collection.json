@@ -1,0 +1,192 @@
+{
+  "info": {
+    "name": "员工管理系统-期末测试",
+    "description": "A 组测提供者直连，B 组测 Feign，C 组测 Zuul，D 组测熔断。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "A-提供者直连 8001",
+      "item": [
+        {
+          "name": "A1 查询全部",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8001/emp/all"
+          }
+        },
+        {
+          "name": "A2 查询单个 1001",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8001/emp/1001"
+          }
+        },
+        {
+          "name": "A3 新增 1009",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empno\": \"1009\",\n  \"ename\": \"钱多多\",\n  \"job\": \"数据分析师\",\n  \"deptname\": \"技术部\",\n  \"address\": \"河南省郑州市金水区花园路 5 号\",\n  \"sal\": 12500.0,\n  \"hiredate\": \"2024-06-01\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "http://localhost:8001/emp"
+          }
+        },
+        {
+          "name": "A4 修改 1009",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empno\": \"1009\",\n  \"ename\": \"钱多多\",\n  \"job\": \"高级数据分析师\",\n  \"deptname\": \"数据部\",\n  \"address\": \"河南省郑州市金水区花园路 5 号\",\n  \"sal\": 14800.0,\n  \"hiredate\": \"2024-06-01\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "http://localhost:8001/emp"
+          }
+        },
+        {
+          "name": "A5 删除 1009",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8001/emp/1009"
+          }
+        }
+      ]
+    },
+    {
+      "name": "B-Feign 远程调用 8002",
+      "item": [
+        {
+          "name": "B1 Feign 查询全部",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8002/consumer/emp/all"
+          }
+        },
+        {
+          "name": "B2 Feign 查询单个 1002",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8002/consumer/emp/1002"
+          }
+        },
+        {
+          "name": "B3 Feign 新增 1010",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empno\": \"1010\",\n  \"ename\": \"孙小美\",\n  \"job\": \"UI 设计师\",\n  \"deptname\": \"设计部\",\n  \"address\": \"河南省郑州市高新区莲花街 18 号\",\n  \"sal\": 11500.0,\n  \"hiredate\": \"2024-09-10\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "http://localhost:8002/consumer/emp"
+          }
+        },
+        {
+          "name": "B4 Feign 修改 1010",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empno\": \"1010\",\n  \"ename\": \"孙小美\",\n  \"job\": \"资深 UI 设计师\",\n  \"deptname\": \"设计部\",\n  \"address\": \"河南省郑州市高新区莲花街 18 号\",\n  \"sal\": 13600.0,\n  \"hiredate\": \"2024-09-10\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "http://localhost:8002/consumer/emp"
+          }
+        },
+        {
+          "name": "B5 Feign 删除 1010",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:8002/consumer/emp/1010"
+          }
+        }
+      ]
+    },
+    {
+      "name": "C-Zuul 网关 9000",
+      "item": [
+        {
+          "name": "C1 Zuul 查询全部",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:9000/provider/emp/all"
+          }
+        },
+        {
+          "name": "C2 Zuul 经消费者查询 1003",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:9000/consumer/emp/1003"
+          }
+        },
+        {
+          "name": "C3 Zuul 新增 1011",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empno\": \"1011\",\n  \"ename\": \"周网关\",\n  \"job\": \"运维工程师\",\n  \"deptname\": \"技术部\",\n  \"address\": \"河南省郑州市郑东新区平安大道 9 号\",\n  \"sal\": 9500.0,\n  \"hiredate\": \"2023-12-01\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "http://localhost:9000/provider/emp"
+          }
+        },
+        {
+          "name": "C4 Zuul 删除 1011",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:9000/provider/emp/1011"
+          }
+        }
+      ]
+    },
+    {
+      "name": "D-Hystrix 熔断",
+      "item": [
+        {
+          "name": "D1 熔断前（provider 在线）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8002/consumer/emp/1001"
+          }
+        },
+        {
+          "name": "D2 熔断后（停掉 provider 再执行）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:8002/consumer/emp/1001"
+          }
+        }
+      ]
+    }
+  ]
+}

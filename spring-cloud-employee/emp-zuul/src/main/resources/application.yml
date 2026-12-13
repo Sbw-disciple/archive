@@ -1,0 +1,32 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: emp-zuul
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+
+zuul:
+  # 统一入口：/provider/** 路由到 emp-provider，/consumer/** 路由到 emp-consumer
+  routes:
+    provider:
+      path: /provider/**
+      service-id: emp-provider
+    consumer:
+      path: /consumer/**
+      service-id: emp-consumer
+      # 消费者自身的接口以 /consumer 开头，转发时必须保留前缀
+      strip-prefix: false
+  # 关闭重复的默认路由，避免 /emp-provider/** 这类多余路径
+  ignored-services:
+    emp-provider
+    emp-consumer
+  # 过滤敏感请求头，避免中文请求体被截断
+  sensitive-headers:

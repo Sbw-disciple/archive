@@ -1,7 +1,7 @@
-package com.subowen.provider.controller;
+package com.emp.provider.controller;
 
-import com.subowen.common.entity.Employee;
-import com.subowen.provider.service.EmployeeService;
+import com.emp.common.entity.Employee;
+import com.emp.provider.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

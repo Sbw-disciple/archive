@@ -1,6 +1,6 @@
-package com.subowen.consumer.client;
+package com.emp.consumer.client;
 
-import com.subowen.common.entity.Employee;
+import com.emp.common.entity.Employee;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

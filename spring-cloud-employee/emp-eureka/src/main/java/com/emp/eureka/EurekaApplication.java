@@ -1,4 +1,4 @@
-package com.subowen.eureka;
+package com.emp.eureka;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

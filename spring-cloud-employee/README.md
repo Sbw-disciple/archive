@@ -1,6 +1,6 @@
 # 员工管理系统（Spring Cloud 微服务版）
 
-包名：com.subowen
+学号：2024140040142　姓名：苏博文　包名：com.emp
 
 ## 一、技术栈与版本（已实测运行）
 
@@ -83,7 +83,7 @@ Postman 集合：`postman\emp-mgmt.postman_collection.json`（4 组 16 条，含
 ## 八、开发中已修复的问题
 
 1. `javax.persistence-api` 未指定版本 → Maven 读 pom 失败，显式写 `2.2`
-2. 实体在 `com.subowen.common` 包下 → 报 `Not a managed type`，加 `@EntityScan`
+2. 实体在 `com.emp.common` 包下 → 报 `Not a managed type`，加 `@EntityScan`
 3. 启用 Lettuce 连接池 → 缺 `commons-pool2`，移除 `spring.redis.lettuce.pool` 配置
 4. 网关 `/consumer/**` 返回 404 → 该路由加 `strip-prefix: false` 保留前缀
 5. 熔断不生效 → 开 `feign.hystrix.enabled` 并把 Hystrix 超时调到 8000ms

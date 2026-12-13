@@ -1,4 +1,4 @@
-package com.subowen.provider;
+package com.emp.provider;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -7,12 +7,12 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
  * 员工服务提供者，对外暴露 /emp/** 接口，并向 Eureka 注册自己。
- * 实体类位于 emp-common 模块的 com.subowen.common.entity 包下，
+ * 实体类位于 emp-common 模块的 com.emp.common.entity 包下，
  * 与启动类不同包，必须用 @EntityScan 显式指定扫描路径，否则 JPA 报 Not a managed type。
  */
 @SpringBootApplication
 @EnableDiscoveryClient
-@EntityScan(basePackages = "com.subowen.common.entity")
+@EntityScan(basePackages = "com.emp.common.entity")
 public class ProviderApplication {
 
     public static void main(String[] args) {

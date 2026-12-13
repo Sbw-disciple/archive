@@ -1,7 +1,7 @@
-package com.subowen.consumer.controller;
+package com.emp.consumer.controller;
 
-import com.subowen.common.entity.Employee;
-import com.subowen.consumer.client.EmployeeClient;
+import com.emp.common.entity.Employee;
+import com.emp.consumer.client.EmployeeClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

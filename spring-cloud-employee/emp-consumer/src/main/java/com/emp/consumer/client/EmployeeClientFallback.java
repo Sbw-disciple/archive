@@ -1,6 +1,6 @@
-package com.subowen.consumer.client;
+package com.emp.consumer.client;
 
-import com.subowen.common.entity.Employee;
+import com.emp.common.entity.Employee;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;

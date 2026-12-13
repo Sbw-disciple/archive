@@ -1,6 +1,6 @@
-package com.subowen.provider.repository;
+package com.emp.provider.repository;
 
-import com.subowen.common.entity.Employee;
+import com.emp.common.entity.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

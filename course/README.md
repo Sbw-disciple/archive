@@ -4,10 +4,10 @@
 
 | 目录 | 课程 | 内容 | 入口 |
 | --- | --- | --- | --- |
-| `lab1-orbit-lock/` | 软件逆向工程（李阳） | 实验一：ORBIT-LOCK 逆向分析工具集 | `src/pe_rva.py`、`src/orbit_xor.py`、`src/keygen_fnv1a.py` |
-| `lab2-tide-lock/` | 软件逆向工程（李阳） | 实验二：TIDE-LOCK 六步法分析 | `src/solve.py`、`src/hash_check.py` |
-| `springboot-brand-manage/` | SpringBoot 开发技术（郑少彬） | 课程设计一：品牌管理系统单体后端，CRUD + Redis 缓存 | `brand_manage/`，端口 9003 |
-| `springcloud-brand-cloud/` | SpringCloud 开发技术（郑少彬） | 课程设计二：同业务拆微服务，Eureka + Feign + Hystrix | `brand-cloud/`，8761 / 8081 / 8082 |
+| `lab1-orbit-lock/` | 软件逆向工程 | 实验一：ORBIT-LOCK 逆向分析工具集 | `src/pe_rva.py`、`src/orbit_xor.py`、`src/keygen_fnv1a.py` |
+| `lab2-tide-lock/` | 软件逆向工程 | 实验二：TIDE-LOCK 六步法分析 | `src/solve.py`、`src/hash_check.py` |
+| `springboot-brand-manage/` | SpringBoot 开发技术 | 课程设计一：品牌管理系统单体后端，CRUD + Redis 缓存 | `brand_manage/`，端口 9003 |
+| `springcloud-brand-cloud/` | SpringCloud 开发技术 | 课程设计二：同业务拆微服务，Eureka + Feign + Hystrix | `brand-cloud/`，8761 / 8081 / 8082 |
 
 约定：
 

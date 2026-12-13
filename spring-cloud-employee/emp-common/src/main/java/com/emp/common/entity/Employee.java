@@ -1,4 +1,4 @@
-package com.subowen.common.entity;
+package com.emp.common.entity;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;

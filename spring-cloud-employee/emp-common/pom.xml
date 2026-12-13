@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.subowen</groupId>
+        <groupId>com.emp</groupId>
         <artifactId>emp-parent</artifactId>
         <version>1.0.0</version>
     </parent>

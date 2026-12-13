@@ -64,7 +64,7 @@ def main():
     print(f"序列号 : {serial(args.name, args.bits, args.dash, not args.lower)}")
 
     print("\n批量示例：")
-    for n in ("张三", "student", "2024140040142", "test"):
+    for n in ("张三", "student", "student2", "test"):
         print(f"  {n:<16}{serial(n, args.bits, args.dash, not args.lower)}")
 
 
